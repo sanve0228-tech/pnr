@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P. Narayana Rao | Retirement Celebration</title>
+    <meta name="description"
+        content="You are warmly invited to the Retirement Celebration of P. Narayana Rao — honouring 40 years of dedicated service with BSF and NIA. September 6 • Moonlight Resort, Kommadi, Visakhapatnam.">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="P. Narayana Rao | Retirement Celebration">
+    <meta property="og:description"
+        content="40 Years of Dedicated Service — BSF 24 Years · NIA 16 Years. Join us on September 6 at Moonlight Resort, Kommadi, Visakhapatnam.">
+    <meta property="og:image" content="assets/single.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="P. Narayana Rao | Retirement Celebration">
+    <meta name="twitter:description"
+        content="40 Years of Dedicated Service. September 6, Moonlight Resort, Visakhapatnam.">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@300;400;500;600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="lock-scroll">
+
+    <!-- Custom Mouse Cursor -->
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="custom-cursor-glow" aria-hidden="true"></div>
+
+    <!-- Cinematic Ambient Light Leak -->
+    <div class="light-leak" aria-hidden="true"></div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" src="assets/song.mp3" loop></audio>
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle Background Music">
+        <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i>
+    </button>
+
+    <!-- ===================================================
+         OPENING INVITATION SCREEN — Envelope Split Panel
+         =================================================== -->
+    <div class="opening-screen" id="opening-screen" role="dialog" aria-modal="true" aria-label="Retirement Invitation">
+        <div class="opening-panel left" aria-hidden="true"></div>
+        <div class="opening-panel right" aria-hidden="true"></div>
+        <div class="envelope-container-fixed" id="envelope-card">
+            <div class="envelope-inner">
+                <div class="envelope-border-lines" aria-hidden="true"></div>
+                <div class="corner-ornament top-left" aria-hidden="true"></div>
+                <div class="corner-ornament top-right" aria-hidden="true"></div>
+                <div class="corner-ornament bottom-left" aria-hidden="true"></div>
+                <div class="corner-ornament bottom-right" aria-hidden="true"></div>
+                <div class="divine-blessing">ఓం నమో వేంకటేశాయ</div>
+                <div class="envelope-monogram">PNR</div>
+                <div class="envelope-greeting">You Are Cordially Invited To The</div>
+                <div class="envelope-title">Retirement Celebration</div>
+                <div class="envelope-name">P. Narayana Rao</div>
+                <div class="envelope-years">40 Years of Dedicated Service</div>
+
+                <!-- Wax Seal Opening Button -->
+                <div class="wax-seal" id="open-invitation-btn" role="button" tabindex="0" aria-label="Open Invitation">
+                    <div class="wax-seal-logo">PNR</div>
+                    <div class="wax-seal-text">Open</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================
+         MAIN INVITATION CONTENT
+         =================================================== -->
+    <div class="invitation-content" id="invitation-content">
+
+        <!-- ──────────── NAVIGATION ──────────── -->
+        <nav class="main-nav" id="main-nav" role="navigation" aria-label="Main Navigation">
+            <div class="nav-inner">
+                <a href="#hero" class="nav-logo" aria-label="Back to top">PNR</a>
+                <div class="nav-links" id="nav-links" role="list">
+                    <a href="#hero" class="nav-link active" data-section="hero" role="listitem">Home</a>
+
+                    <a href="#memories" class="nav-link" data-section="memories" role="listitem">Memories</a>
+                    <a href="#celebration" class="nav-link" data-section="celebration" role="listitem">Celebration</a>
+                    <a href="#details" class="nav-link" data-section="details" role="listitem">Details</a>
+                </div>
+                <button class="nav-hamburger" id="nav-hamburger" aria-label="Open Navigation Menu" aria-expanded="false"
+                    aria-controls="nav-links">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ──────────── 1. HERO SECTION ──────────── -->
+        <section class="hero-section" id="hero" aria-label="P. Narayana Rao Retirement Celebration Hero">
+            <div class="hero-bg-overlay" aria-hidden="true"></div>
+            <div class="hero-bg-photo" aria-hidden="true">
+                <img src="assets/single.jpeg" alt="" aria-hidden="true" loading="eager">
+            </div>
+            <canvas class="particle-canvas" aria-hidden="true"></canvas>
+            <div class="gold-particles" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="light-rays" aria-hidden="true"></div>
+
+            <div class="hero-content-wrap">
+                <!-- Left: Info Panel -->
+                <div class="hero-info-panel">
+                    <div class="hero-monogram" aria-hidden="true">PNR</div>
+                    <div class="luxury-divider">
+                        <div class="luxury-divider-center"></div>
+                    </div>
+                    <h1 class="hero-main-name">P. NARAYANA RAO</h1>
+                    <div class="luxury-divider">
+                        <div class="luxury-divider-center"></div>
+                    </div>
+                    <p class="hero-years-badge">40 YEARS OF DEDICATED SERVICE</p>
+                    <div class="hero-orgs-row">
+                        <div class="hero-org-badge">
+                            <span class="org-years">24 YRS</span>
+                            <span class="org-name">BSF</span>
+                        </div>
+                        <div class="hero-org-sep" aria-hidden="true">•</div>
+                        <div class="hero-org-badge">
+                            <span class="org-years">16 YRS</span>
+                            <span class="org-name">NIA</span>
+                        </div>
+                    </div>
+                    <div class="hero-event-glass">
+                        <p class="hero-event-label">Retirement Celebration</p>
+                        <p class="hero-event-date"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                            September 6</p>
+                        <p class="hero-event-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 11:00 AM –
+                            3:00 PM</p>
+                        <p class="hero-event-venue"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            Moonlight Resort, Kommadi, Visakhapatnam</p>
+                    </div>
+                </div>
+
+                <!-- Right: Portrait -->
+                <div class="hero-portrait-wrap">
+                    <div class="hero-portrait-frame">
+                        <img src="assets/single.jpeg" alt="P. Narayana Rao — Portrait" class="hero-portrait-img"
+                            loading="eager">
+                        <div class="portrait-shimmer" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-indicator" aria-hidden="true">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- ──────────── 2. INVITATION INTRO ──────────── -->
+        <section class="intro-section quote-section" aria-label="Invitation Introduction">
+            <div class="container">
+                <div class="quote-decor" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+                <h2 class="section-title">A Journey Worth Celebrating</h2>
+                <p class="quote-english">
+                    "After 40 years of dedicated service, P. Narayana Rao begins a new chapter.
+                    Family, friends, colleagues and well-wishers are invited to celebrate this milestone
+                    — honouring 24 years with BSF and 16 years with NIA."
+                </p>
+            </div>
+        </section>
+
+        <!-- ──────────── 3. 40 YEARS MOMENT ──────────── -->
+        <section class="years-section" id="journey" aria-label="40 Years of Service">
+            <canvas class="particle-canvas" aria-hidden="true"></canvas>
+            <div class="container">
+                <div class="years-big-number-wrap">
+                    <div class="years-big-number" aria-label="40">
+                        <span class="years-counter" data-target="40">0</span>
+                    </div>
+                    <div class="years-big-label">YEARS OF DEDICATED SERVICE</div>
+                    <div class="luxury-divider">
+                        <div class="luxury-divider-center"></div>
+                    </div>
+                </div>
+                <div class="milestone-cards-row">
+                    <div class="milestone-card glass-card reveal-card">
+                        <div class="milestone-icon" aria-hidden="true"><i class="fa-solid fa-shield"></i></div>
+                        <div class="milestone-number"><span class="years-counter" data-target="24">0</span></div>
+                        <div class="milestone-label">YEARS</div>
+                        <div class="milestone-org">BSF</div>
+                        <div class="milestone-desc">Border Security Force</div>
+                    </div>
+                    <div class="milestone-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <div class="connector-dot"></div>
+                    </div>
+                    <div class="milestone-card glass-card reveal-card">
+                        <div class="milestone-icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div class="milestone-number"><span class="years-counter" data-target="16">0</span></div>
+                        <div class="milestone-label">YEARS</div>
+                        <div class="milestone-org">NIA</div>
+                        <div class="milestone-desc">National Investigation Agency</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ──────────── 5. MOMENTS OF ACHIEVEMENT ──────────── -->
+        <section class="achievement-section" id="memories" aria-label="Moments of Achievement">
+            <canvas class="particle-canvas" aria-hidden="true"></canvas>
+            <div class="container">
+                <h2 class="section-title">Moments That Made the Journey</h2>
+                <p class="section-subtitle">A career shaped by dedication, responsibility and service.</p>
+
+                <div class="achievement-frame-wrap reveal-card">
+                    <div class="achievement-frame glass-card">
+                        <div class="achievement-img-wrap">
+                            <img src="assets/awarrd.jpeg"
+                                alt="P. Narayana Rao receiving an award — a moment of recognition for dedicated service"
+                                class="achievement-img" loading="lazy">
+                            <div class="achievement-overlay" aria-hidden="true">
+                                <div class="achievement-overlay-text">A Moment of Recognition</div>
+                            </div>
+                        </div>
+                        <div class="achievement-caption">
+                            <i class="fa-solid fa-award achievement-caption-icon" aria-hidden="true"></i>
+                            <span>Moments of Achievement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── 6. FAMILY — The People Behind the Journey ──────────── -->
+        <section class="family-section" aria-label="Family and Memories">
+            <div class="family-split">
+                <div class="family-split-photo">
+                    <div class="family-photo-frame">
+                        <img src="assets/family.jpeg" alt="P. Narayana Rao with family — the people behind the journey"
+                            class="family-photo" loading="lazy">
+                        <div class="family-photo-border" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="family-split-text">
+                    <div class="family-eyebrow" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+                    <h2 class="section-title family-title">The People Behind<br>the Journey</h2>
+                    <div class="family-divider" aria-hidden="true"></div>
+                    <p class="family-quote">
+                        "Behind every remarkable journey are the people, memories and moments that make it meaningful."
+                    </p>
+                    <p class="family-body">
+                        Through 40 years of service, family has always been the quiet strength behind every sacrifice
+                        and every milestone.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── 7. NEW CHAPTER — Second Portrait ──────────── -->
+        <section class="new-chapter-section" aria-label="A New Chapter Begins">
+            <div class="new-chapter-split">
+                <div class="new-chapter-text">
+                    <div class="new-chapter-eyebrow" aria-hidden="true"><i class="fa-solid fa-sun"></i></div>
+                    <h2 class="section-title new-chapter-title">A New Chapter<br>Begins</h2>
+                    <div class="new-chapter-divider" aria-hidden="true"></div>
+                    <p class="new-chapter-body">
+                        After four decades of dedicated service, retirement does not mark an ending — it marks the
+                        beginning of a beautiful new chapter, full of rest, reflection, and the joy of time well spent.
+                    </p>
+                    <p class="new-chapter-tagline">BSF &nbsp;•&nbsp; 24 Years &nbsp;&nbsp;|&nbsp;&nbsp; NIA
+                        &nbsp;•&nbsp; 16 Years &nbsp;&nbsp;|&nbsp;&nbsp; 40 Years Total</p>
+                </div>
+                <div class="new-chapter-photo">
+                    <div class="new-chapter-photo-frame">
+                        <img src="assets/suit.jpeg" alt="P. Narayana Rao — A new chapter begins" class="new-chapter-img"
+                            loading="lazy">
+                        <div class="new-chapter-photo-border" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── 8. MOMENTS & MEMORIES GALLERY ──────────── -->
+        <section class="gallery-section" id="gallery-section" aria-label="Moments and Memories Gallery">
+            <div class="container">
+                <h2 class="section-title">Moments &amp; Memories</h2>
+                <p class="section-subtitle">A distinguished journey in photographs</p>
+            </div>
+
+            <!-- Auto-scrolling marquee -->
+            <div class="marquee-wrapper" aria-label="Photo gallery carousel">
+                <div class="marquee-content" id="marquee-content" role="list">
+                    <!-- Original Set -->
+                    <div class="marquee-item glass-card" role="listitem">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/single.jpeg" alt="P. Narayana Rao — Portrait" class="marquee-img"
+                                loading="lazy">
+                            <div class="marquee-caption-overlay" aria-hidden="true">
+                                <span>Portrait</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-item glass-card" role="listitem">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/family.jpeg" alt="P. Narayana Rao with family" class="marquee-img"
+                                loading="lazy">
+                            <div class="marquee-caption-overlay" aria-hidden="true">
+                                <span>Family &amp; Memories</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-item glass-card" role="listitem">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/suit.jpeg" alt="P. Narayana Rao in suit — A new chapter"
+                                class="marquee-img" loading="lazy">
+                            <div class="marquee-caption-overlay" aria-hidden="true">
+                                <span>A New Chapter</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-item glass-card" role="listitem">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/awarrd.jpeg" alt="P. Narayana Rao receiving an award" class="marquee-img"
+                                loading="lazy">
+                            <div class="marquee-caption-overlay" aria-hidden="true">
+                                <span>Moments of Achievement</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Cloned Set for infinite loop -->
+                    <div class="marquee-item glass-card" role="listitem" aria-hidden="true">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/single.jpeg" alt="" class="marquee-img" loading="lazy">
+                            <div class="marquee-caption-overlay"><span>Portrait</span></div>
+                        </div>
+                    </div>
+                    <div class="marquee-item glass-card" role="listitem" aria-hidden="true">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/family.jpeg" alt="" class="marquee-img" loading="lazy">
+                            <div class="marquee-caption-overlay"><span>Family &amp; Memories</span></div>
+                        </div>
+                    </div>
+                    <div class="marquee-item glass-card" role="listitem" aria-hidden="true">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/suit.jpeg" alt="" class="marquee-img" loading="lazy">
+                            <div class="marquee-caption-overlay"><span>A New Chapter</span></div>
+                        </div>
+                    </div>
+                    <div class="marquee-item glass-card" role="listitem" aria-hidden="true">
+                        <div class="marquee-img-wrap">
+                            <img src="assets/awarrd.jpeg" alt="" class="marquee-img" loading="lazy">
+                            <div class="marquee-caption-overlay"><span>Moments of Achievement</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Dots -->
+            <div class="gallery-dots" aria-label="Gallery progress">
+                <span class="gallery-dot active"></span>
+                <span class="gallery-dot"></span>
+                <span class="gallery-dot"></span>
+                <span class="gallery-dot"></span>
+            </div>
+        </section>
+
+        <!-- ──────────── 9. COUNTDOWN ──────────── -->
+        <section class="countdown-section" id="celebration" aria-label="Event Countdown">
+            <canvas class="particle-canvas" aria-hidden="true"></canvas>
+            <div class="container">
+                <div class="countdown-eyebrow" aria-hidden="true"><i class="fa-regular fa-hourglass-half"></i></div>
+                <h2 class="section-title countdown-title">The Celebration Begins In</h2>
+                <div class="countdown-wrap" id="countdown-wrap" aria-live="polite"
+                    aria-label="Countdown to September 6">
+                    <div class="countdown-item glass-card">
+                        <div class="countdown-number" id="cd-days">--</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-sep" aria-hidden="true">:</div>
+                    <div class="countdown-item glass-card">
+                        <div class="countdown-number" id="cd-hours">--</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-sep" aria-hidden="true">:</div>
+                    <div class="countdown-item glass-card">
+                        <div class="countdown-number" id="cd-minutes">--</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-sep" aria-hidden="true">:</div>
+                    <div class="countdown-item glass-card">
+                        <div class="countdown-number" id="cd-seconds">--</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+                <div id="countdown-ended" class="countdown-ended" style="display:none;" aria-live="polite">
+                    <p>The celebration has begun. Thank you for being part of this journey.</p>
+                </div>
+                <p class="countdown-target-date">September 6 &nbsp;•&nbsp; 11:00 AM &nbsp;•&nbsp; Moonlight Resort</p>
+            </div>
+        </section>
+
+        <!-- ──────────── 10. EVENT DETAILS CARDS ──────────── -->
+        <section class="details-section" id="details" aria-label="Event Details">
+            <div class="container">
+                <h2 class="section-title">Event Details</h2>
+                <p class="section-subtitle">Retirement Celebration &nbsp;•&nbsp; September 6 &nbsp;•&nbsp; 11:00 AM –
+                    3:00 PM &nbsp;•&nbsp; Lunch will be served</p>
+                <div class="details-grid">
+                    <div class="details-card glass-card reveal-card" aria-label="Date: September 6">
+                        <div class="card-icon-wrap" aria-hidden="true">
+                            <i class="fa-regular fa-calendar-days card-icon"></i>
+                        </div>
+                        <div class="card-title">Date</div>
+                        <div class="card-text-highlight">September 6</div>
+                        <div class="card-text">Mark your calendar for this special celebration.</div>
+                    </div>
+                    <div class="details-card glass-card reveal-card" aria-label="Time: 11:00 AM to 3:00 PM">
+                        <div class="card-icon-wrap" aria-hidden="true">
+                            <i class="fa-regular fa-clock card-icon"></i>
+                        </div>
+                        <div class="card-title">Time</div>
+                        <div class="card-text-highlight">11:00 AM – 3:00 PM</div>
+                        <div class="card-text">Four hours of celebration, memories and togetherness.</div>
+                    </div>
+                    <div class="details-card glass-card reveal-card" aria-label="Venue: Moonlight Resort">
+                        <div class="card-icon-wrap" aria-hidden="true">
+                            <i class="fa-solid fa-building card-icon"></i>
+                        </div>
+                        <div class="card-title">Venue</div>
+                        <div class="card-text-highlight">Moonlight Resort</div>
+                        <div class="card-text">A beautiful setting for a remarkable celebration.</div>
+                    </div>
+                    <div class="details-card glass-card reveal-card" aria-label="Location: Kommadi, Visakhapatnam">
+                        <div class="card-icon-wrap" aria-hidden="true">
+                            <i class="fa-solid fa-location-dot card-icon"></i>
+                        </div>
+                        <div class="card-title">Location</div>
+                        <div class="card-text-highlight">Kommadi, Visakhapatnam</div>
+                        <div class="card-text">Andhra Pradesh, India.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── 11. LUNCH SECTION ──────────── -->
+        <section class="lunch-section" aria-label="Lunch and Celebration">
+            <div class="container">
+                <div class="lunch-card glass-card reveal-card">
+                    <div class="lunch-icon-wrap" aria-hidden="true">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h2 class="lunch-title">Lunch &amp; Celebration</h2>
+                    <p class="lunch-time">11:00 AM – 3:00 PM</p>
+                    <div class="lunch-divider" aria-hidden="true"></div>
+                    <p class="lunch-note">Lunch will be served</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── 12. LOCATION / DIRECTIONS ──────────── -->
+        <section class="map-section" id="map" aria-label="Venue Location and Directions">
+            <div class="container">
+                <h2 class="section-title">Find the Venue</h2>
+                <p class="section-subtitle">Moonlight Resort, Kommadi, Visakhapatnam</p>
+
+                <div class="map-wrapper glass-card" style="margin-top: 2rem;">
+                    <div class="map-inner">
+                        <iframe src="https://www.google.com/maps?q=Moonlight+Resort+Kommadi+Visakhapatnam&output=embed"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Moonlight Resort Location Map">
+                        </iframe>
+                    </div>
+                    <div class="map-overlay-button">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Moonlight+Resort+Kommadi+Visakhapatnam"
+                            target="_blank" class="btn-luxury" rel="noopener noreferrer" id="get-directions-btn"
+                            aria-label="Get directions to Moonlight Resort on Google Maps">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true" style="margin-right: 10px;"></i>
+                            Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── 13. INVITATION MESSAGE ──────────── -->
+        <section class="invite-message-section" aria-label="Invitation Message">
+            <div class="container">
+                <div class="invite-message-wrap reveal-card">
+                    <div class="invite-message-ornament" aria-hidden="true">
+                        <div class="invite-ornament-line"></div>
+                        <i class="fa-solid fa-star invite-ornament-star"></i>
+                        <div class="invite-ornament-line"></div>
+                    </div>
+                    <h2 class="invite-message-title">You Are Warmly Invited</h2>
+                    <p class="invite-message-body">
+                        After 40 years of dedicated service to the nation, we invite family, friends,
+                        colleagues and well-wishers to join us in celebrating this beautiful retirement milestone
+                        in the life of P. Narayana Rao.
+                    </p>
+                    <div class="invite-detail-row">
+                        <span><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> September 6</span>
+                        <span aria-hidden="true">·</span>
+                        <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 11 AM – 3 PM</span>
+                        <span aria-hidden="true">·</span>
+                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Moonlight Resort,
+                            Visakhapatnam</span>
+                    </div>
+                    <div class="invite-message-ornament" aria-hidden="true">
+                        <div class="invite-ornament-line"></div>
+                        <i class="fa-solid fa-star invite-ornament-star"></i>
+                        <div class="invite-ornament-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── 14. THANK YOU / FOOTER ──────────── -->
+        <section class="thankyou-section" aria-label="Thank You" role="contentinfo">
+            <div class="thankyou-bg-photo" aria-hidden="true">
+                <img src="assets/suit.jpeg" alt="" aria-hidden="true" loading="lazy">
+            </div>
+            <div class="thankyou-overlay" aria-hidden="true"></div>
+            <div class="container">
+                <div class="thankyou-content reveal-card">
+                    <div class="thankyou-monogram" aria-hidden="true">PNR</div>
+                    <h2 class="thankyou-title">Thank You</h2>
+                    <p class="thankyou-body">
+                        To everyone who has been part of this remarkable journey — through every posting, every
+                        challenge, every milestone — thank you. Forty years of service is a story written by many.
+                    </p>
+                </div>
+                <p class="thankyou-copyright">© P. Narayana Rao Retirement Celebration
+                <P class="branding"> Crafted with Sanve @ 9391224230 </P>
+                </p>
+            </div>
+    </div>
+    </section>
+
+
+
+    </div><!-- end .invitation-content -->
+
+    <!-- GSAP for Cinematic Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Custom Engine -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
