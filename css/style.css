@@ -113,7 +113,7 @@ body.lock-scroll {
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 10004;
     opacity: 0;
     transform: translate(-50%, -50%);
     mix-blend-mode: difference;
@@ -127,7 +127,7 @@ body.lock-scroll {
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
-    z-index: 9998;
+    z-index: 10003;
     opacity: 0;
     transform: translate(-50%, -50%);
     background: rgba(197, 165, 90, 0.04);
@@ -372,47 +372,6 @@ section {
     100% {
         transform: translateY(40px);
         opacity: 0;
-    }
-}
-
-/* Music Toggle */
-.music-toggle {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: rgba(20, 18, 16, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold-light);
-    font-size: 1rem;
-    cursor: pointer;
-    z-index: 9000;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    transition: var(--transition);
-}
-
-.music-toggle:hover {
-    background: rgba(197, 165, 90, 0.25);
-    transform: scale(1.1);
-}
-
-.music-toggle.playing i {
-    animation: slow-spin 3s linear infinite;
-}
-
-@keyframes slow-spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
     }
 }
 
@@ -1986,7 +1945,7 @@ section {
 .marquee-content {
     display: flex;
     width: max-content;
-    animation: marquee-scroll 35s linear infinite;
+    animation: marquee-scroll 5s linear infinite;
     gap: 1.5rem;
     padding: 0 1rem;
     user-select: none;

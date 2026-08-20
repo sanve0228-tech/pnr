@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Cursor hover reactions
     function bindCursorHovers() {
         const targets = document.querySelectorAll(
-            "a, button, .wax-seal, .details-card, .milestone-card, .marquee-item, .music-toggle, .v-timeline-card"
+            "a, button, .wax-seal, .details-card, .milestone-card, .marquee-item, .v-timeline-card"
         );
         targets.forEach((el) => {
             el.addEventListener("mouseenter", () => document.body.classList.add("hovered-element"));
@@ -53,62 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ══════════════════════════════════════════════════════════
-    //  2. BACKGROUND AUDIO
-    // ══════════════════════════════════════════════════════════
-    const bgMusic         = document.getElementById("bg-music");
-    const musicToggleBtn  = document.getElementById("music-toggle");
-    let   isMusicPlaying  = false;
-    let   fadeTimer       = null;
-
-    function fadeInMusic() {
-        if (!bgMusic) return;
-        bgMusic.volume = 0;
-        bgMusic.play().then(() => {
-            isMusicPlaying = true;
-            updateMusicUI(true);
-            let vol = 0;
-            if (fadeTimer) clearInterval(fadeTimer);
-            fadeTimer = setInterval(() => {
-                if (vol < 0.45) { vol += 0.015; bgMusic.volume = vol; }
-                else { clearInterval(fadeTimer); fadeTimer = null; }
-            }, 80);
-        }).catch((err) => console.log("Audio autoplay prevented:", err));
-    }
-
-    function toggleMusic() {
-        if (!bgMusic) return;
-        if (isMusicPlaying) {
-            bgMusic.pause();
-            if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-            isMusicPlaying = false;
-            updateMusicUI(false);
-        } else {
-            bgMusic.volume = 0.45;
-            bgMusic.play();
-            isMusicPlaying = true;
-            updateMusicUI(true);
-        }
-    }
-
-    function updateMusicUI(playing) {
-        if (!musicToggleBtn) return;
-        const icon = musicToggleBtn.querySelector("i");
-        if (playing) {
-            musicToggleBtn.classList.add("playing");
-            if (icon) icon.className = "fa-solid fa-volume-high";
-        } else {
-            musicToggleBtn.classList.remove("playing");
-            if (icon) icon.className = "fa-solid fa-volume-xmark";
-        }
-    }
-
-    if (musicToggleBtn) {
-        musicToggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleMusic(); });
-    }
-
-
-    // ══════════════════════════════════════════════════════════
-    //  3. OPENING INVITATION SCREEN
+    //  2. OPENING INVITATION SCREEN
     // ══════════════════════════════════════════════════════════
     const openingScreen = document.getElementById("opening-screen");
     const openBtn       = document.getElementById("open-invitation-btn");
@@ -141,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         openBtn.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "instant" });
-            fadeInMusic();
             openingScreen.classList.add("opened");
             setTimeout(() => {
                 openingScreen.style.display = "none";
