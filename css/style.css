@@ -755,6 +755,7 @@ section {
     justify-content: center;
     cursor: pointer;
     position: relative;
+    overflow: hidden;
     opacity: 0;
     transform: scale(0.8) translateY(12px);
     animation: fade-up 1s ease 1.3s forwards, pulse-seal 3.5s ease-in-out 2.3s infinite;
@@ -782,9 +783,11 @@ section {
 
 .wax-seal-logo {
     font-family: var(--font-script);
-    font-size: 1.6rem;
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
     color: #FAF4EB;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1;
+    white-space: nowrap;
 }
 
 .wax-seal-text {
@@ -1945,10 +1948,12 @@ section {
 .marquee-content {
     display: flex;
     width: max-content;
-    animation: marquee-scroll 5s linear infinite;
+    animation: marquee-scroll 7s linear infinite;
     gap: 1.5rem;
     padding: 0 1rem;
     user-select: none;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 .marquee-content.paused {
@@ -1957,11 +1962,11 @@ section {
 
 @keyframes marquee-scroll {
     0% {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 
     100% {
-        transform: translateX(calc(-50% - 0.75rem));
+        transform: translate3d(calc(-1 * var(--marquee-loop-distance, 0px)), 0, 0);
     }
 }
 

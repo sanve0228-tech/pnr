@@ -318,6 +318,19 @@ document.addEventListener("DOMContentLoaded", () => {
         let scrollLeft = 0;
         let dragOffset = 0;
 
+        function updateMarqueeLoopDistance() {
+            const firstClone = marqueeContent.children[4];
+            if (firstClone) {
+                marqueeContent.style.setProperty(
+                    "--marquee-loop-distance",
+                    `${firstClone.offsetLeft - marqueeContent.children[0].offsetLeft}px`
+                );
+            }
+        }
+
+        updateMarqueeLoopDistance();
+        window.addEventListener("resize", updateMarqueeLoopDistance);
+
         // Pause on hover (desktop)
         marqueeWrapper.addEventListener("mouseenter", () => marqueeContent.classList.add("paused"));
         marqueeWrapper.addEventListener("mouseleave", () => {
@@ -374,12 +387,13 @@ document.addEventListener("DOMContentLoaded", () => {
     function startGalleryDots() {
         const dots = document.querySelectorAll(".gallery-dot");
         if (dots.length === 0) return;
+        const galleryCycleMs = 7000;
         let activeDot = 0;
         setInterval(() => {
             dots.forEach(d => d.classList.remove("active"));
             activeDot = (activeDot + 1) % dots.length;
             dots[activeDot].classList.add("active");
-        }, (35000 / 4)); // sync roughly with gallery cycle
+        }, galleryCycleMs / dots.length);
     }
 
 
