@@ -324,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let dragOffset = 0;
 
         function updateMarqueeLoopDistance() {
-            const firstClone = marqueeContent.children[4];
+            const firstClone = marqueeContent.children[5];
             if (firstClone) {
                 marqueeContent.style.setProperty(
                     "--marquee-loop-distance",

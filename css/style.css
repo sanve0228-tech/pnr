@@ -530,6 +530,9 @@ section {
 .opening-screen {
     position: fixed;
     inset: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
     display: flex;
     z-index: 10000;
     overflow: hidden;
@@ -3010,29 +3013,52 @@ section {
     }
 
     .envelope-container-fixed {
-        width: 94%;
+        width: min(94vw, calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2rem) * 0.8));
+        max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
     }
 
     .envelope-inner {
-        padding: 2rem 1.2rem;
+        padding: 1.5rem 1rem;
+        gap: 0.25rem;
+    }
+
+    .divine-blessing {
+        font-size: 1.05rem;
+        margin-bottom: 0.35rem;
     }
 
     .envelope-monogram {
-        font-size: 2.8rem;
+        font-size: 2.6rem;
+    }
+
+    .envelope-greeting {
+        font-size: 0.6rem;
+        letter-spacing: 3px;
     }
 
     .envelope-title {
+        font-size: 1.15rem;
+        letter-spacing: 3px;
+    }
+
+    .envelope-name {
         font-size: 1.2rem;
     }
 
+    .envelope-years {
+        font-size: 0.58rem;
+        letter-spacing: 3px;
+        margin-bottom: 0.4rem;
+    }
+
     .wax-seal {
-        width: 72px;
-        height: 72px;
+        width: 66px;
+        height: 66px;
     }
 
     .wax-seal::after {
-        width: 60px;
-        height: 60px;
+        width: 54px;
+        height: 54px;
     }
 
     .btn-luxury {
@@ -3045,12 +3071,49 @@ section {
 /* Short viewport adjustments */
 @media (max-height: 680px) {
     .envelope-container-fixed {
-        transform: translate(-50%, -50%) scale(0.85);
+        width: min(94vw, calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem) * 0.8));
+        max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 0.5rem);
     }
 }
 
 @media (max-height: 560px) {
     .envelope-container-fixed {
-        transform: translate(-50%, -50%) scale(0.7);
+        width: min(94vw, calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.8));
+        max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .envelope-container-fixed {
+        width: min(72vw, calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2rem) * 0.72));
+        max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2rem);
+    }
+
+    .envelope-inner {
+        padding: 1rem 1.25rem;
+        gap: 0.15rem;
+    }
+
+    .divine-blessing {
+        font-size: 1rem;
+        margin-bottom: 0.15rem;
+    }
+
+    .envelope-monogram {
+        font-size: 2.3rem;
+    }
+
+    .envelope-title {
+        font-size: 1rem;
+    }
+
+    .wax-seal {
+        width: 58px;
+        height: 58px;
+    }
+
+    .wax-seal::after {
+        width: 48px;
+        height: 48px;
     }
 }
