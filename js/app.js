@@ -1,5 +1,5 @@
 // ============================================================
-//  P. Narayana Rao — Premium Retirement Celebration Engine
+//  P. Narayana Rao - Premium Retirement Celebration Engine
 // ============================================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ══════════════════════════════════════════════════════════
-    //  5. NAVIGATION — Sticky Shrink, Active Link, Hamburger
+    //  5. NAVIGATION - Sticky Shrink, Active Link, Hamburger
     // ══════════════════════════════════════════════════════════
     const mainNav     = document.getElementById("main-nav");
     const navLinks    = document.getElementById("nav-links");
@@ -208,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ══════════════════════════════════════════════════════════
-    //  6. COUNTDOWN TIMER — September 6, 2026
+    //  6. COUNTDOWN TIMER - September 6, 2026
     // ══════════════════════════════════════════════════════════
     function startCountdown() {
         const eventDate    = new Date("2026-09-06T11:00:00+05:30");
@@ -312,7 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ══════════════════════════════════════════════════════════
-    //  9. GALLERY — Drag / Swipe / Pause on Hover
+    //  9. GALLERY - Drag / Swipe / Pause on Hover
     // ══════════════════════════════════════════════════════════
     const marqueeContent = document.getElementById("marquee-content");
     const marqueeWrapper = document.querySelector(".marquee-wrapper");
@@ -495,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ══════════════════════════════════════════════════════════
     function initGSAPAnimations() {
         if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
-            console.warn("GSAP not loaded — falling back to CSS reveals.");
+            console.warn("GSAP not loaded - falling back to CSS reveals.");
             startRevealObserver();
             return;
         }
