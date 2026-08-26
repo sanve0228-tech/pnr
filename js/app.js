@@ -3,6 +3,7 @@
 // ============================================================
 
 document.addEventListener("DOMContentLoaded", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // ── Force scroll top on load ──────────────────────────────
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -18,15 +19,17 @@ document.addEventListener("DOMContentLoaded", () => {
     let glowX = 0,  glowY = 0;
     let cursorVisible = false;
 
-    document.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!cursorVisible) {
-            cursorVisible = true;
-            if (cursor)     cursor.style.opacity     = "1";
-            if (cursorGlow) cursorGlow.style.opacity = "1";
-        }
-    });
+    if (!reducedMotion) {
+        document.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!cursorVisible) {
+                cursorVisible = true;
+                if (cursor)     cursor.style.opacity     = "1";
+                if (cursorGlow) cursorGlow.style.opacity = "1";
+            }
+        });
+    }
 
     function tickCursor() {
         dotX  += (mouseX - dotX)  * 0.25;
@@ -37,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (cursorGlow) { cursorGlow.style.left = `${glowX}px`; cursorGlow.style.top = `${glowY}px`; }
         requestAnimationFrame(tickCursor);
     }
-    requestAnimationFrame(tickCursor);
+    if (!reducedMotion) requestAnimationFrame(tickCursor);
 
     // Cursor hover reactions
     function bindCursorHovers() {
@@ -68,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
         startRevealObserver();
         startCountdown();
         startGalleryDots();
+        startGalleryLightbox();
 
         // Safety fallback to guarantee visibility of all cards after layout settles
         setTimeout(() => {
@@ -100,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ══════════════════════════════════════════════════════════
     const particleCanvases = document.querySelectorAll(".particle-canvas");
     particleCanvases.forEach((canvas) => {
+        if (reducedMotion) return;
         const ctx = canvas.getContext("2d");
         let particles = [];
         const COUNT = 30;
@@ -398,7 +403,95 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ══════════════════════════════════════════════════════════
-    //  11. GSAP CINEMATIC ANIMATIONS
+    //  11. GALLERY LIGHTBOX
+    // ══════════════════════════════════════════════════════════
+    function startGalleryLightbox() {
+        const lightbox = document.getElementById("gallery-lightbox");
+        const lightboxImage = document.getElementById("gallery-lightbox-img");
+        const closeButton = lightbox?.querySelector(".gallery-lightbox-close");
+        const previousButton = lightbox?.querySelector(".gallery-lightbox-prev");
+        const nextButton = lightbox?.querySelector(".gallery-lightbox-next");
+        const counter = document.getElementById("gallery-lightbox-counter");
+        const galleryImages = document.querySelectorAll(".marquee-img");
+        const sourceImages = Array.from(galleryImages).slice(0, galleryImages.length / 2);
+        let currentIndex = 0;
+        let lastTrigger = null;
+        let touchStartX = 0;
+
+        if (!lightbox || !lightboxImage || !closeButton || !previousButton || !nextButton || !counter || sourceImages.length === 0) return;
+
+        function showImage(index) {
+            currentIndex = (index + sourceImages.length) % sourceImages.length;
+            const image = sourceImages[currentIndex];
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+            counter.textContent = `${currentIndex + 1} / ${sourceImages.length}`;
+        }
+
+        function closeLightbox() {
+            if (!lightbox.open) return;
+            lightbox.classList.remove("is-visible");
+            window.setTimeout(() => {
+                if (!lightbox.classList.contains("is-visible") && lightbox.open) lightbox.close();
+                document.body.classList.remove("lock-scroll");
+                marqueeContent.classList.remove("paused");
+                lastTrigger?.focus();
+            }, 180);
+        }
+
+        galleryImages.forEach((image, imageIndex) => {
+            const isClone = imageIndex >= sourceImages.length;
+            image.setAttribute("tabindex", isClone ? "-1" : "0");
+            image.setAttribute("role", isClone ? "presentation" : "button");
+            image.addEventListener("click", () => {
+                lastTrigger = image;
+                showImage(imageIndex % sourceImages.length);
+                marqueeContent.classList.add("paused");
+                document.body.classList.add("lock-scroll");
+                lightbox.showModal();
+                requestAnimationFrame(() => lightbox.classList.add("is-visible"));
+                closeButton.focus();
+            });
+            image.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    image.click();
+                }
+            });
+        });
+
+        previousButton.addEventListener("click", () => showImage(currentIndex - 1));
+        nextButton.addEventListener("click", () => showImage(currentIndex + 1));
+        closeButton.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) closeLightbox();
+        });
+        lightbox.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+            if (event.key === "ArrowRight") showImage(currentIndex + 1);
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeLightbox();
+            }
+        });
+        lightbox.addEventListener("cancel", (event) => {
+            event.preventDefault();
+            closeLightbox();
+        });
+        lightbox.addEventListener("touchstart", (event) => {
+            touchStartX = event.changedTouches[0].clientX;
+        }, { passive: true });
+        lightbox.addEventListener("touchend", (event) => {
+            const swipeDistance = event.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(swipeDistance) > 40) {
+                showImage(currentIndex + (swipeDistance < 0 ? 1 : -1));
+            }
+        });
+    }
+
+
+    // ══════════════════════════════════════════════════════════
+    //  12. GSAP CINEMATIC ANIMATIONS
     // ══════════════════════════════════════════════════════════
     function initGSAPAnimations() {
         if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
