@@ -170,6 +170,70 @@ body.lock-scroll {
     animation: light-leak-drift 25s ease-in-out infinite;
 }
 
+/* ── BACKGROUND MUSIC CONTROL ── */
+.music-control {
+    position: fixed;
+    right: 1.25rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    z-index: 9001;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid var(--border-gold-med);
+    border-radius: 50%;
+    background: rgba(20, 18, 16, 0.68);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), var(--shadow-gold);
+    color: var(--gold-light);
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.8);
+    animation: music-control-in 0.45s var(--ease-out) forwards;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.music-control:hover,
+.music-control:focus-visible {
+    background: rgba(197, 165, 90, 0.22);
+    border-color: var(--gold-light);
+    color: #fff4d5;
+    outline: none;
+}
+
+.music-control:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+.music-control[hidden] {
+    display: none;
+}
+
+.music-icon-on {
+    display: none;
+}
+
+.music-control.is-playing .music-icon-off {
+    display: none;
+}
+
+.music-control.is-playing .music-icon-on {
+    display: block;
+    animation: music-icon-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes music-control-in {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes music-icon-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.82; }
+    50% { transform: scale(1.12); opacity: 1; }
+}
+
 @keyframes light-leak-drift {
 
     0%,
@@ -3008,6 +3072,13 @@ section {
 }
 
 @media (max-width: 480px) {
+    .music-control {
+        right: 1rem;
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+        width: 3.1rem;
+        height: 3.1rem;
+    }
+
     section {
         padding: 4rem 1rem;
     }
@@ -3065,6 +3136,13 @@ section {
         padding: 1rem 2rem;
         font-size: 0.72rem;
         letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-control,
+    .music-control.is-playing .music-icon-on {
+        animation: none;
     }
 }
 

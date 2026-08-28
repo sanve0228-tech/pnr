@@ -56,6 +56,60 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ══════════════════════════════════════════════════════════
+    //  1. BACKGROUND MUSIC
+    // ══════════════════════════════════════════════════════════
+    const backgroundMusic = document.getElementById("background-music");
+    const musicControl = document.getElementById("music-control");
+    const musicPreferenceKey = "musicEnabled";
+    let musicEnabled = localStorage.getItem(musicPreferenceKey) !== "false";
+
+    function updateMusicControl() {
+        if (!musicControl) return;
+        const isPlaying = backgroundMusic && !backgroundMusic.paused;
+        musicControl.classList.toggle("is-playing", isPlaying);
+        musicControl.setAttribute("aria-label", isPlaying ? "Turn music off" : "Turn music on");
+        musicControl.setAttribute("title", isPlaying ? "Turn music off" : "Turn music on");
+    }
+
+    function startMusic() {
+        if (!backgroundMusic || !musicEnabled || (!backgroundMusic.currentSrc && !backgroundMusic.src)) {
+            updateMusicControl();
+            return;
+        }
+
+        const playAttempt = backgroundMusic.play();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.catch(() => updateMusicControl());
+        }
+    }
+
+    if (backgroundMusic) {
+        backgroundMusic.volume = 0.28;
+        backgroundMusic.addEventListener("play", updateMusicControl);
+        backgroundMusic.addEventListener("pause", updateMusicControl);
+        backgroundMusic.addEventListener("ended", updateMusicControl);
+        backgroundMusic.addEventListener("error", updateMusicControl);
+    }
+
+    if (musicControl) {
+        musicControl.addEventListener("click", () => {
+            if (!backgroundMusic) return;
+
+            if (backgroundMusic.paused) {
+                musicEnabled = true;
+                localStorage.setItem(musicPreferenceKey, "true");
+                startMusic();
+            } else {
+                musicEnabled = false;
+                localStorage.setItem(musicPreferenceKey, "false");
+                backgroundMusic.pause();
+            }
+            updateMusicControl();
+        });
+    }
+
+
+    // ══════════════════════════════════════════════════════════
     //  2. OPENING INVITATION SCREEN
     // ══════════════════════════════════════════════════════════
     const openingScreen = document.getElementById("opening-screen");
@@ -91,6 +145,8 @@ document.addEventListener("DOMContentLoaded", () => {
         openBtn.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "instant" });
             openingScreen.classList.add("opened");
+            if (musicControl) musicControl.hidden = false;
+            startMusic();
             setTimeout(() => {
                 openingScreen.style.display = "none";
                 revealContent();

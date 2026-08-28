@@ -42,6 +42,14 @@
     <!-- Cinematic Ambient Light Leak -->
     <div class="light-leak" aria-hidden="true"></div>
 
+    <audio id="background-music" loop preload="auto" aria-hidden="true">
+        <source src="assets/song.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-control" id="music-control" type="button" aria-label="Turn music on" title="Turn music on" hidden>
+        <i class="fa-solid fa-volume-xmark music-icon music-icon-off" aria-hidden="true"></i>
+        <i class="fa-solid fa-volume-high music-icon music-icon-on" aria-hidden="true"></i>
+    </button>
+
     <!-- ===================================================
          OPENING INVITATION SCREEN - Envelope Split Panel
          =================================================== -->
@@ -467,7 +475,7 @@
                         <i class="fa-solid fa-utensils"></i>
                     </div>
                     <h2 class="lunch-title">Lunch &amp; Celebration</h2>
-                    <p class="lunch-time">11:00 AM – 3:00 PM</p>
+                    <p class="lunch-time">11:00 AM - 3:00 PM</p>
                     <div class="lunch-divider" aria-hidden="true"></div>
                     <p class="lunch-note">Lunch will be served</p>
                 </div>
